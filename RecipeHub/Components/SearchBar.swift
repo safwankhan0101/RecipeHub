@@ -8,11 +8,45 @@
 import SwiftUI
 
 struct SearchBar: View {
+
+    @Binding var text: String
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        HStack {
+
+            Image(systemName: "magnifyingglass")
+
+            TextField(
+                "Search recipes...",
+                text: $text
+            )
+
+            if !text.isEmpty {
+
+                Button {
+
+                    text = ""
+
+                } label: {
+
+                    Image(systemName: "xmark.circle.fill")
+
+                }
+
+            }
+
+        }
+        .padding()
+        .background(Color(.systemGray6))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+
     }
+
 }
 
 #Preview {
-    SearchBar()
+
+    SearchBar(text: .constant(""))
+
 }

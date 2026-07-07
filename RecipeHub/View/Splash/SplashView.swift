@@ -8,11 +8,89 @@
 import SwiftUI
 
 struct SplashView: View {
+
+    @StateObject private var viewModel = SplashViewModel()
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        Group {
+
+            if viewModel.isLoading {
+
+                SplashContentView()
+
+            } else {
+
+                if viewModel.isLoggedIn {
+
+                    HomeView()
+
+                } else {
+
+                    AuthenticationView()
+
+                }
+
+            }
+
+        }
+        .task {
+            await viewModel.checkAuthentication()
+        }
+
     }
 }
 
 #Preview {
     SplashView()
+}
+
+private struct SplashContentView: View {
+
+    @State private var scale: CGFloat = 0.6
+    @State private var opacity = 0.3
+
+    var body: some View {
+
+        ZStack {
+
+            LinearGradient(
+                colors: [.orange, .red],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            .ignoresSafeArea()
+
+            VStack(spacing: 20) {
+
+                Image(systemName: "fork.knife.circle.fill")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 120, height: 120)
+                    .foregroundStyle(.white)
+                    .scaleEffect(scale)
+                    .opacity(opacity)
+
+                Text("RecipeHub")
+                    .font(.largeTitle.bold())
+                    .foregroundStyle(.white)
+
+                ProgressView()
+                    .tint(.white)
+
+            }
+
+        }
+        .onAppear {
+
+            withAnimation(.easeInOut(duration: 1.2)) {
+
+                scale = 1
+                opacity = 1
+
+            }
+
+        }
+
+    }
 }

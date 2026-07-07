@@ -8,11 +8,45 @@
 import SwiftUI
 
 struct HomeView: View {
+
+    @StateObject private var viewModel = HomeViewModel()
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        NavigationStack {
+
+            ScrollView {
+
+                VStack(alignment: .leading, spacing: 25) {
+
+                    SearchBarView(text: $viewModel.searchText)
+
+                    CategorySectionView(
+                        categories: viewModel.categories
+                    )
+
+                    PopularRecipesView(
+                        recipes: viewModel.popularRecipes
+                    )
+
+                    LatestRecipesView(
+                        recipes: viewModel.latestRecipes
+                    )
+
+                }
+                .padding()
+
+            }
+            .navigationTitle("RecipeHub")
+
+        }
+
     }
+
 }
 
 #Preview {
+
     HomeView()
+
 }

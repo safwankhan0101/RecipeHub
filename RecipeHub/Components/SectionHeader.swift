@@ -8,11 +8,39 @@
 import SwiftUI
 
 struct SectionHeader: View {
+
+    let title: String
+
+    var action: (() -> Void)?
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        HStack {
+
+            Text(title)
+                .font(.title2.bold())
+
+            Spacer()
+
+            if let action {
+
+                Button("See All") {
+
+                    action()
+
+                }
+                .font(.caption)
+
+            }
+
+        }
+
     }
+
 }
 
 #Preview {
-    SectionHeader()
+
+    SectionHeader(title: "Popular Recipes")
+
 }

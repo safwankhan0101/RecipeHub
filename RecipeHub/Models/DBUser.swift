@@ -6,3 +6,12 @@
 //
 
 import Foundation
+
+struct DBUser: Codable {
+
+    let userId: String
+    let name: String
+    let email: String
+    let dateCreated: Date
+
+}

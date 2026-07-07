@@ -4,15 +4,45 @@
 //
 //  Created by Apple Orchard on 07/07/2026.
 //
-
 import SwiftUI
 
 struct CategoryChip: View {
+
+    let title: String
+    let isSelected: Bool
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        Text(title)
+            .font(.subheadline.bold())
+            .foregroundStyle(isSelected ? .white : .primary)
+            .padding(.horizontal, 18)
+            .padding(.vertical, 10)
+            .background(
+
+                isSelected ? Color.orange : Color(.systemGray6)
+
+            )
+            .clipShape(Capsule())
+
     }
+
 }
 
 #Preview {
-    CategoryChip()
+
+    VStack {
+
+        CategoryChip(
+            title: "Breakfast",
+            isSelected: true
+        )
+
+        CategoryChip(
+            title: "Lunch",
+            isSelected: false
+        )
+
+    }
+
 }
