@@ -8,11 +8,34 @@
 import SwiftUI
 
 struct EditProfileView: View {
+
+    @State var user: UserProfile
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        Form {
+
+            TextField("Name", text: $user.name)
+
+            Text(user.email)
+
+        }
+        .navigationTitle("Edit Profile")
+
     }
+
 }
 
 #Preview {
-    EditProfileView()
+
+    EditProfileView(
+        user: UserProfile(
+            id: "1",
+            name: "Apple Orchard",
+            email: "apple@test.com",
+            photoURL: nil,
+            joinedDate: .now
+        )
+    )
+
 }

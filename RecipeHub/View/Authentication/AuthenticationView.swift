@@ -7,7 +7,7 @@
 import SwiftUI
 
 struct AuthenticationView: View {
-
+    @Binding var showSignInView: Bool
     var body: some View {
 
         NavigationStack {
@@ -34,7 +34,7 @@ struct AuthenticationView: View {
 
                 NavigationLink {
 
-                    LoginView()
+                    LoginView(showSignInView: $showSignInView)
 
                 } label: {
 
@@ -60,6 +60,14 @@ struct AuthenticationView: View {
 }
 
 #Preview {
-    AuthenticationView()
+
+    NavigationStack {
+
+        AuthenticationView(
+            showSignInView: .constant(false)
+        )
+
+    }
+
 }
 

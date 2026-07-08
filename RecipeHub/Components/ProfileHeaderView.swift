@@ -8,11 +8,46 @@
 import SwiftUI
 
 struct ProfileHeaderView: View {
-    var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
-    }
-}
 
+    let user: UserProfile
+
+    var body: some View {
+
+        VStack(spacing: 15) {
+
+            AsyncImage(url: URL(string: user.photoURL ?? "")) { image in
+
+                image
+                    .resizable()
+
+            } placeholder: {
+
+                Image(systemName: "person.circle.fill")
+                    .resizable()
+
+            }
+            .frame(width: 120, height: 120)
+            .clipShape(Circle())
+
+            Text(user.name)
+                .font(.title.bold())
+
+            Text(user.email)
+                .foregroundStyle(.secondary)
+
+        }
+
+    }
+
+}
 #Preview {
-    ProfileHeaderView()
+    ProfileHeaderView(
+        user: UserProfile(
+            id: "1",
+            name: "Rashid Khan",
+            email: "rashid@gmail.com",
+            photoURL: nil,
+            joinedDate: .now
+        )
+    )
 }

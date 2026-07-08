@@ -8,11 +8,52 @@
 import SwiftUI
 
 struct FavoriteRecipeCard: View {
+
+    let recipe: FavoriteRecipe
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        HStack {
+
+            AsyncImage(url: URL(string: recipe.imageURL)) { image in
+
+                image
+                    .resizable()
+
+            } placeholder: {
+
+                ProgressView()
+
+            }
+            .frame(width: 80, height: 80)
+            .clipShape(RoundedRectangle(cornerRadius: 10))
+
+            VStack(alignment: .leading) {
+
+                Text(recipe.recipeName)
+                    .font(.headline)
+
+            }
+
+            Spacer()
+
+        }
+        .padding()
+
     }
+
 }
 
 #Preview {
-    FavoriteRecipeCard()
+
+    FavoriteRecipeCard(
+        recipe: FavoriteRecipe(
+            id: "1",
+            userId: "123",
+            recipeId: "111",
+            recipeName: "Chicken Curry",
+            imageURL: ""
+        )
+    )
+
 }

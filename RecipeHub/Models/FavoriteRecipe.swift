@@ -6,3 +6,13 @@
 //
 
 import Foundation
+
+struct FavoriteRecipe: Identifiable {
+
+    var id: String?
+
+    let userId: String
+    let recipeId: String
+    let recipeName: String
+    let imageURL: String
+}

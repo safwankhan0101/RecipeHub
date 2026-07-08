@@ -8,11 +8,37 @@
 import SwiftUI
 
 struct MainTabView: View {
+
+    @Binding var showSignInView: Bool
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        TabView {
+
+            HomeView()
+                .tabItem {
+                    Label("Home", systemImage: "house")
+                }
+
+            FavoritesView()
+                .tabItem {
+                    Label("Favorites", systemImage: "heart")
+                }
+
+            ProfileView(showSignInView: $showSignInView)
+                .tabItem {
+                    Label("Profile", systemImage: "person")
+                }
+        }
+
     }
+
 }
 
 #Preview {
-    MainTabView()
+
+    MainTabView(
+        showSignInView: .constant(false)
+    )
+
 }

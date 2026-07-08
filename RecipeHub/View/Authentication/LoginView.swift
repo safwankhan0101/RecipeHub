@@ -12,6 +12,7 @@ struct LoginView: View {
     @StateObject private var viewModel = LoginViewModel()
 
     @State private var showHome = false
+    @Binding var showSignInView: Bool
 
     var body: some View {
 
@@ -93,7 +94,7 @@ struct LoginView: View {
 
                 NavigationLink("Register") {
 
-                    RegisterView()
+                    RegisterView(showSignInView: $showSignInView)
 
                 }
 
@@ -109,10 +110,14 @@ struct LoginView: View {
 
     }
 }
-
 #Preview {
-    NavigationStack {
-        LoginView()
-    }
-}
 
+    NavigationStack {
+
+        LoginView(
+            showSignInView: .constant(false)
+        )
+
+    }
+
+}

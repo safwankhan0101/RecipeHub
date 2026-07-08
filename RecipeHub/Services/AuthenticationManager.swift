@@ -46,6 +46,14 @@ final class AuthenticationManager {
         try await Auth.auth().sendPasswordReset(withEmail: email)
     }
 
+    func getCurrentUserID() -> String? {
+        Auth.auth().currentUser?.uid
+    }
+
+    func getCurrentUser() -> User? {
+        Auth.auth().currentUser
+    }
+
     func signOut() throws {
         try Auth.auth().signOut()
     }

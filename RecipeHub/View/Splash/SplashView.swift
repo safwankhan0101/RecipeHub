@@ -10,7 +10,7 @@ import SwiftUI
 struct SplashView: View {
 
     @StateObject private var viewModel = SplashViewModel()
-
+    @Binding var showSignInView: Bool
     var body: some View {
 
         Group {
@@ -27,7 +27,7 @@ struct SplashView: View {
 
                 } else {
 
-                    AuthenticationView()
+                    AuthenticationView(showSignInView: $showSignInView)
 
                 }
 
@@ -42,7 +42,7 @@ struct SplashView: View {
 }
 
 #Preview {
-    SplashView()
+    SplashView(showSignInView: .constant(false))
 }
 
 private struct SplashContentView: View {

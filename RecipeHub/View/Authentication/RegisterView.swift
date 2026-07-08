@@ -12,7 +12,7 @@ struct RegisterView: View {
     @StateObject private var viewModel = RegisterViewModel()
 
     @State private var navigateToHome = false
-
+    @Binding var showSignInView: Bool
     var body: some View {
 
         ScrollView {
@@ -100,10 +100,9 @@ struct RegisterView: View {
 
 #Preview {
 
-    NavigationStack {
-
-        RegisterView()
-
+        NavigationStack {
+            RegisterView(showSignInView: .constant(false))
+            
+        }
     }
 
-}
